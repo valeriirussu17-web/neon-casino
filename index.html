@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON//CASINO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090812;color:white;font-family:Arial,sans-serif}
+header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29233e}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#b68cff}
+.logo span{color:#fff}
+button{border:0;border-radius:9px;padding:12px 17px;background:#9b5cff;color:white;font-weight:bold;cursor:pointer}
+.hero{text-align:center;padding:65px 20px;background:radial-gradient(ellipse at center,#35205e,#090812 70%)}
+.hero h1{font-size:42px;margin:10px}
+.hero p{color:#bbb}
+h2{padding:0 20px}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:15px}
+.game{background:#171426;border:1px solid #35294c;border-radius:15px;padding:22px 12px;text-align:center}
+.game .emoji{font-size:48px}
+.game h3{margin:12px 0 5px}
+.game p{font-size:12px;color:#aaa}
+.balance{margin:20px;padding:20px;background:#171426;border-radius:14px;text-align:center}
+.balance strong{font-size:27px;color:#b68cff}
+footer{text-align:center;padding:30px;color:#777;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:20px}
+.panel{background:#1b1730;padding:25px;border-radius:18px;width:100%;max-width:390px;text-align:center}
+#result{font-size:30px;margin:25px}
+.close{background:#49415c;margin-top:12px}
+@media(min-width:700px){.games{grid-template-columns:repeat(4,1fr);padding:20px 7%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">NEON<span>//</span>CASINO</div>
+  <button onclick="showBalance()">DEMO ACCOUNT</button>
+</header>
+
+<section class="hero">
+  <h1>ENTER THE NEON</h1>
+  <p>Добро пожаловать в новое игровое пространство</p>
+  <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
+    ИГРАТЬ В ДЕМО
+  </button>
+</section>
+
+<div class="balance" id="balance">
+  <p>ТВОЙ ВИРТУАЛЬНЫЙ БАЛАНС</p>
+  <strong id="credits">10 000</strong>
+  <p>DEMO CREDITS · НЕ ИМЕЮТ ДЕНЕЖНОЙ ЦЕННОСТИ</p>
+</div>
+
+<h2 id="games">ИГРОВОЙ ЗАЛ</h2>
+
+<section class="games">
+  <div class="game">
+    <div class="emoji">🎰</div>
+    <h3>NEON SLOTS</h3>
+    <p>Игровой автомат</p>
+    <button onclick="play('slots')">Играть</button>
+  </div>
+  <div class="game">
+    <div class="emoji">🎡</div>
+    <h3>ROULETTE</h3>
+    <p>Европейская рулетка</p>
+    <button onclick="play('roulette')">Играть</button>
+  </div>
+  <div class="game">
+    <div class="emoji">🃏</div>
+    <h3>BLACKJACK</h3>
+    <p>Карточная игра</p>
+    <button onclick="play('blackjack')">Играть</button>
+  </div>
+  <div class="game">
+    <div class="emoji">🚀</div>
+    <h3>NEON CRASH</h3>
+    <p>Демо crash-игра</p>
+    <button onclick="play('crash')">Играть</button>
+  </div>
+</section>
+
+<footer>
+  NEON//CASINO © 2026<br><br>
+  DEMO VERSION · VIRTUAL CREDITS ONLY<br>
+  Нет денежных ставок, депозитов или вывода средств.
+</footer>
+
+<div class="modal" id="modal">
+  <div class="panel">
+    <h2 id="gameTitle">NEON GAME</h2>
+    <div id="result">🎰</div>
+    <p id="message">Демонстрационная игра</p>
+    <button onclick="playAgain()">Ещё раунд</button>
+    <br>
+    <button class="close" onclick="closeGame()">Закрыть</button>
+  </div>
+</div>
+
+<script>
+let credits = 10000;
+let currentGame = '';
+
+const titles = {
+  slots:'NEON SLOTS',
+  roulette:'ROULETTE',
+  blackjack:'BLACKJACK',
+  crash:'NEON CRASH'
+};
+
+function showBalance(){
+  document.getElementById('balance').scrollIntoView({behavior:'smooth'});
+}
+
+function play(game){
+  currentGame = game;
+  document.getElementById('gameTitle').textContent=titles[game];
+  document.getElementById('modal').style.display='flex';
+  playAgain();
+}
+
+function playAgain(){
+  const symbols=['💎','⭐','7️⃣','🍒','👑'];
+  const result=document.getElementById('result');
+  const message=document.getElementById('message');
+
+  if(credits < 100){
+    result.textContent='⚠️';
+    message.textContent='Демо-кредиты закончились.';
+    return;
+  }
+
+  credits-=100;
+  let win=Math.random()>.65;
+
+  if(win){
+    credits+=250;
+    message.textContent='Демо-раунд завершён! +250 кредитов';
+  }else{
+    message.textContent='Демо-раунд завершён. Попробуй ещё раз.';
+  }
+
+  if(currentGame==='slots'){
+    result.textContent=Array.from(
+      {length:3},
+      ()=>symbols[Math.floor(Math.random()*symbols.length)]
+    ).join(' ');
+  }else if(currentGame==='roulette'){
+    result.textContent=Math.floor(Math.random()*37);
+  }else if(currentGame==='blackjack'){
+    result.textContent='🃏';
+  }else{
+    result.textContent=(1+Math.random()*4).toFixed(2)+'x';
+  }
+
+  document.getElementById('credits').textContent=
+    credits.toLocaleString('ru-RU');
+}
+
+function closeGame(){
+  document.getElementById('modal').style.display='none';
+}
+</script>
+</body>
+</html>
