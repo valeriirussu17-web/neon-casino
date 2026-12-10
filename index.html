@@ -1,166 +1,45 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEON//CASINO</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090812">
+<title>NEON//CASINO — Winter Edition</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090812;color:white;font-family:Arial,sans-serif}
-header{padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29233e}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#b68cff}
-.logo span{color:#fff}
-button{border:0;border-radius:9px;padding:12px 17px;background:#9b5cff;color:white;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:65px 20px;background:radial-gradient(ellipse at center,#35205e,#090812 70%)}
-.hero h1{font-size:42px;margin:10px}
-.hero p{color:#bbb}
-h2{padding:0 20px}
-.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:15px}
-.game{background:#171426;border:1px solid #35294c;border-radius:15px;padding:22px 12px;text-align:center}
-.game .emoji{font-size:48px}
-.game h3{margin:12px 0 5px}
-.game p{font-size:12px;color:#aaa}
-.balance{margin:20px;padding:20px;background:#171426;border-radius:14px;text-align:center}
-.balance strong{font-size:27px;color:#b68cff}
-footer{text-align:center;padding:30px;color:#777;font-size:12px}
-.modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:20px}
-.panel{background:#1b1730;padding:25px;border-radius:18px;width:100%;max-width:390px;text-align:center}
-#result{font-size:30px;margin:25px}
-.close{background:#49415c;margin-top:12px}
-@media(min-width:700px){.games{grid-template-columns:repeat(4,1fr);padding:20px 7%}}
+:root{--bg:#090812;--panel:#171326;--panel2:#211936;--purple:#a855f7;--violet:#7c3aed;--gold:#f6d77a;--muted:#b9b2c9;--white:#fbf9ff;--line:rgba(190,150,255,.2)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#24123b 0,#100b1c 38%,var(--bg) 75%);color:var(--white);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:17px 5%;background:rgba(9,8,18,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{font-size:clamp(19px,4vw,27px);font-weight:900;letter-spacing:2px;color:#c084fc}.logo span{color:#fff}.pill{border:1px solid rgba(246,215,122,.45);color:var(--gold);border-radius:999px;padding:9px 13px;font-size:11px;letter-spacing:1px;font-weight:800;background:rgba(246,215,122,.07)}
+main{max-width:1050px;margin:auto;padding:0 18px 60px}.hero{text-align:center;padding:66px 10px 42px;position:relative}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:4px;font-weight:800}.hero h1{font-size:clamp(40px,10vw,76px);line-height:1.02;margin:16px 0;background:linear-gradient(100deg,#fff 10%,#d8b4fe 48%,#f6d77a 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 38px rgba(168,85,247,.16)}.hero p{color:#c8bfd7;font-size:clamp(15px,3.8vw,19px);line-height:1.55;max-width:580px;margin:0 auto 24px}.cta{display:inline-block;border:0;border-radius:13px;padding:15px 24px;background:linear-gradient(110deg,#9333ea,#6d28d9);color:white;font-weight:900;letter-spacing:.5px;box-shadow:0 8px 30px #7c3aed55;text-decoration:none}
+.snowline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),#a855f7,transparent);opacity:.55;margin:0 0 26px}.balance{background:linear-gradient(145deg,rgba(34,23,54,.96),rgba(18,14,30,.96));border:1px solid var(--line);border-radius:24px;padding:27px 20px;text-align:center;box-shadow:0 15px 55px #0005;max-width:650px;margin:0 auto 40px}.balance .label{color:#d9d0e8;font-size:14px;letter-spacing:1px}.amount{font-size:42px;font-weight:900;color:#c084fc;margin:8px}.note{font-size:11px;color:#a9a0b8;letter-spacing:1px}.section-title{font-size:25px;margin:34px 0 17px}.section-title span{color:var(--gold)}.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.game{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#1c1530,#100d1c);padding:18px 14px;min-height:155px;position:relative;overflow:hidden}.game:after{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-45px;top:-48px;background:#a855f722;filter:blur(4px)}.game .emoji{font-size:38px}.game h3{margin:8px 0 5px;font-size:16px}.game p{margin:0;color:var(--muted);font-size:12px}.game button{margin-top:13px;border:1px solid #a855f766;background:#a855f71b;color:#e9d5ff;border-radius:10px;padding:9px 12px;font-weight:800}
+.slot{margin-top:28px;border:1px solid rgba(246,215,122,.25);border-radius:22px;padding:22px;background:linear-gradient(145deg,#21172f,#100d1b);text-align:center}.reels{display:flex;justify-content:center;gap:10px;margin:18px 0}.reel{width:74px;height:76px;border-radius:14px;background:#090812;border:1px solid #a855f766;display:grid;place-items:center;font-size:38px;box-shadow:inset 0 0 18px #7c3aed33}.slot button{background:linear-gradient(110deg,#f0cf75,#b88632);color:#24172b;border:0;border-radius:12px;padding:13px 23px;font-weight:950}.slot button:disabled{opacity:.45}.message{min-height:22px;color:var(--gold);font-size:13px;margin-top:12px}.footer{text-align:center;color:#81788f;font-size:11px;line-height:1.6;margin-top:38px}.snow{position:fixed;top:-20px;z-index:20;color:#fff;opacity:.75;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 8px #fff}.garland{height:12px;margin:0 auto 22px;max-width:600px;border-top:2px dotted #f6d77a88;position:relative}.garland:before{content:"✦  •  ✦  •  ✦  •  ✦  •  ✦";position:absolute;top:-13px;left:0;right:0;text-align:center;color:var(--gold);letter-spacing:13px;font-size:14px}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(min-width:700px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding-top:90px}.game{min-height:180px}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}*{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo">NEON<span>//</span>CASINO</div>
-  <button onclick="showBalance()">DEMO ACCOUNT</button>
-</header>
-
-<section class="hero">
-  <h1>ENTER THE NEON</h1>
-  <p>Добро пожаловать в новое игровое пространство</p>
-  <button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">
-    ИГРАТЬ В ДЕМО
-  </button>
-</section>
-
-<div class="balance" id="balance">
-  <p>ТВОЙ ВИРТУАЛЬНЫЙ БАЛАНС</p>
-  <strong id="credits">10 000</strong>
-  <p>DEMO CREDITS · НЕ ИМЕЮТ ДЕНЕЖНОЙ ЦЕННОСТИ</p>
-</div>
-
-<h2 id="games">ИГРОВОЙ ЗАЛ</h2>
-
+<header><div class="logo">NEON<span>//</span>CASINO</div><div class="pill">❄ WINTER EDITION 2027</div></header>
+<main>
+<section class="hero"><div class="eyebrow">✦ THE MAGIC OF WINTER ✦</div><h1>НОВОГОДНИЙ<br>NEON</h1><p>Поймай праздничное настроение в мире неоновых огней, зимней магии и виртуальных игр.</p><a class="cta" href="#games">ОТКРЫТЬ ИГРОВОЙ ЗАЛ</a></section>
+<div class="garland"></div><div class="snowline"></div>
+<section class="balance"><div class="label">ТВОЙ ВИРТУАЛЬНЫЙ БАЛАНС</div><div class="amount" id="balance">10 000</div><div class="note">DEMO CREDITS · НЕ ИМЕЮТ ДЕНЕЖНОЙ ЦЕННОСТИ</div></section>
+<h2 class="section-title" id="games">🎄 ИГРОВОЙ <span>ЗАЛ</span></h2>
 <section class="games">
-  <div class="game">
-    <div class="emoji">🎰</div>
-    <h3>NEON SLOTS</h3>
-    <p>Игровой автомат</p>
-    <button onclick="play('slots')">Играть</button>
-  </div>
-  <div class="game">
-    <div class="emoji">🎡</div>
-    <h3>ROULETTE</h3>
-    <p>Европейская рулетка</p>
-    <button onclick="play('roulette')">Играть</button>
-  </div>
-  <div class="game">
-    <div class="emoji">🃏</div>
-    <h3>BLACKJACK</h3>
-    <p>Карточная игра</p>
-    <button onclick="play('blackjack')">Играть</button>
-  </div>
-  <div class="game">
-    <div class="emoji">🚀</div>
-    <h3>NEON CRASH</h3>
-    <p>Демо crash-игра</p>
-    <button onclick="play('crash')">Играть</button>
-  </div>
+<article class="game"><div class="emoji">🎰</div><h3>Новогодний слот</h3><p>Праздничные символы и виртуальные кредиты.</p><button onclick="document.querySelector('#slot').scrollIntoView({behavior:'smooth'})">Играть</button></article>
+<article class="game"><div class="emoji">🎡</div><h3>Колесо удачи</h3><p>Зимнее колесо с виртуальными призами.</p><button onclick="showComing('Колесо удачи')">Скоро</button></article>
+<article class="game"><div class="emoji">🃏</div><h3>Карточный стол</h3><p>Раздел находится в разработке.</p><button onclick="showComing('Карточный стол')">Скоро</button></article>
+<article class="game"><div class="emoji">🎁</div><h3>Праздничный бонус</h3><p>Новогодний сюрприз для игроков.</p><button onclick="claimGift()">Получить</button></article>
 </section>
-
-<footer>
-  NEON//CASINO © 2026<br><br>
-  DEMO VERSION · VIRTUAL CREDITS ONLY<br>
-  Нет денежных ставок, депозитов или вывода средств.
-</footer>
-
-<div class="modal" id="modal">
-  <div class="panel">
-    <h2 id="gameTitle">NEON GAME</h2>
-    <div id="result">🎰</div>
-    <p id="message">Демонстрационная игра</p>
-    <button onclick="playAgain()">Ещё раунд</button>
-    <br>
-    <button class="close" onclick="closeGame()">Закрыть</button>
-  </div>
-</div>
-
+<section class="slot" id="slot"><div class="eyebrow">❄ NEON WINTER SLOT ❄</div><h2 style="margin:8px 0">НОВОГОДНИЙ СЛОТ</h2><p style="color:var(--muted);font-size:13px">Одна попытка — 100 виртуальных кредитов</p><div class="reels"><div class="reel" id="r1">🎄</div><div class="reel" id="r2">⭐</div><div class="reel" id="r3">🎁</div></div><button id="spin" onclick="spin()">КРУТИТЬ · 100</button><div class="message" id="message">Удачи и праздничного настроения!</div></section>
+<div class="footer">NEON//CASINO · WINTER EDITION<br>Все игры на этой странице работают только с виртуальными кредитами. Кредиты не покупаются, не обмениваются и не выводятся. Денежные операции отключены.<br>© 2027 NEON//CASINO</div>
+</main>
 <script>
-let credits = 10000;
-let currentGame = '';
-
-const titles = {
-  slots:'NEON SLOTS',
-  roulette:'ROULETTE',
-  blackjack:'BLACKJACK',
-  crash:'NEON CRASH'
-};
-
-function showBalance(){
-  document.getElementById('balance').scrollIntoView({behavior:'smooth'});
-}
-
-function play(game){
-  currentGame = game;
-  document.getElementById('gameTitle').textContent=titles[game];
-  document.getElementById('modal').style.display='flex';
-  playAgain();
-}
-
-function playAgain(){
-  const symbols=['💎','⭐','7️⃣','🍒','👑'];
-  const result=document.getElementById('result');
-  const message=document.getElementById('message');
-
-  if(credits < 100){
-    result.textContent='⚠️';
-    message.textContent='Демо-кредиты закончились.';
-    return;
-  }
-
-  credits-=100;
-  let win=Math.random()>.65;
-
-  if(win){
-    credits+=250;
-    message.textContent='Демо-раунд завершён! +250 кредитов';
-  }else{
-    message.textContent='Демо-раунд завершён. Попробуй ещё раз.';
-  }
-
-  if(currentGame==='slots'){
-    result.textContent=Array.from(
-      {length:3},
-      ()=>symbols[Math.floor(Math.random()*symbols.length)]
-    ).join(' ');
-  }else if(currentGame==='roulette'){
-    result.textContent=Math.floor(Math.random()*37);
-  }else if(currentGame==='blackjack'){
-    result.textContent='🃏';
-  }else{
-    result.textContent=(1+Math.random()*4).toFixed(2)+'x';
-  }
-
-  document.getElementById('credits').textContent=
-    credits.toLocaleString('ru-RU');
-}
-
-function closeGame(){
-  document.getElementById('modal').style.display='none';
-}
+let credits=10000;let giftUsed=false;const symbols=['🎄','⭐','🎁','❄️','🔔','🍬'];const fmt=n=>n.toLocaleString('ru-RU');function update(){document.getElementById('balance').textContent=fmt(credits)}
+function spin(){if(credits<100){document.getElementById('message').textContent='Недостаточно виртуальных кредитов.';return}credits-=100;update();const btn=document.getElementById('spin');btn.disabled=true;let ticks=0;const timer=setInterval(()=>{['r1','r2','r3'].forEach(id=>document.getElementById(id).textContent=symbols[Math.floor(Math.random()*symbols.length)]);ticks++;if(ticks>12){clearInterval(timer);btn.disabled=false;const a=document.getElementById('r1').textContent,b=document.getElementById('r2').textContent,c=document.getElementById('r3').textContent;if(a===b&&b===c){credits+=1000;document.getElementById('message').textContent='🎉 Три одинаковых символа! +1 000 виртуальных кредитов.'}else if(a===b||b===c||a===c){credits+=150;document.getElementById('message').textContent='✨ Есть совпадение! +150 виртуальных кредитов.'}else{document.getElementById('message').textContent='Попробуй ещё раз. Это только виртуальная игра.'}update()}},90)}
+function claimGift(){if(giftUsed){alert('Праздничный подарок уже получен!');return}giftUsed=true;credits+=500;update();alert('🎁 Тебе начислено 500 виртуальных кредитов!')}
+function showComing(name){alert(name+' появится в следующем обновлении!')}
+for(let i=0;i<24;i++){const s=document.createElement('div');s.className='snow';s.textContent=Math.random()>.5?'❄':'✦';s.style.left=Math.random()*100+'vw';s.style.animationDuration=(7+Math.random()*10)+'s';s.style.animationDelay=(-Math.random()*15)+'s';s.style.fontSize=(9+Math.random()*13)+'px';document.body.appendChild(s)}
 </script>
-</body>
-</html>
+</body></html>
